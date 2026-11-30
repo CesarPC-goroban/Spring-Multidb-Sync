@@ -1,0 +1,26 @@
+services:
+  mariadb-origen:
+    image: mariadb:11
+    container_name: multidb-mariadb-origen
+    restart: unless-stopped
+    env_file: .env #recordar crear tu propio .env con los datos de .env.example con tus propios datos.
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init-mariadb.sql:/docker-entrypoint-initdb.d/init.sql
+      - mariadb_origen_data:/var/lib/mysql
+
+  postgres-destino:
+    image: postgres:16-alpine
+    container_name: multidb-postgres-destino
+    restart: unless-stopped
+    env_file: .env #recordar crear tu propio .env con los datos de .env.example con tus propios datos.
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_destino_data:/var/lib/postgresql/data
+
+volumes:
+  mariadb_origen_data:
+  postgres_destino_data:
